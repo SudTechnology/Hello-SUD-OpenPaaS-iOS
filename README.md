@@ -6,9 +6,28 @@
 
 - iOS 15.0+ for the current binary SDK integration
 - Xcode with the iOS SDK
-- CocoaPods
+- CocoaPods for the CocoaPods installation or the bundled QuickStart
 
 ## Installation
+
+### Swift Package Manager
+
+1. In Xcode, choose **File > Add Package Dependencies…** and enter the package URL.
+2. Set the dependency rule shown below and add the product to your app target.
+
+| Package URL | Dependency rule | Product |
+| --- | --- | --- |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.0.0` | `SUDOPWrappedClientKit` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.0.0` | `SUDGI` |
+| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.0.0` | `SUDM-admob` |
+
+Add `SUDOPWrappedClientKit` to use the wrapper. It brings in `SUDGI 3.0.0`, `SUDCoreKit`, and `SUDReport` automatically. For direct SDK integration, add the `SUDGI` product. For a local checkout, choose **Add Local…** and select the `sud-gi-ios` root directory.
+
+For AdMob advertising, add `SUDM-admob` to the same target. Add `-ObjC` under **Other Linker Flags** and keep `$(inherited)`. Set `GADApplicationIdentifier` and the applicable `SKAdNetworkItems` in your app's `Info.plist`. [AdMob setup guide](https://developers.google.com/admob/ios/quick-start#update_your_infoplist)
+
+Use a single installation of the wrapper and its SDK dependencies in each app target. The bundled QuickStart uses CocoaPods. [Run QuickStart](#run-quickstart)
+
+### CocoaPods
 
 The SDKs are published in the public CocoaPods Specs repository. Add the following to your `Podfile`, replacing `YourAppTarget` with your app target name:
 
@@ -54,16 +73,18 @@ To use local SDKs for development, place the SDK artifacts in `project/SUDSDK/`,
 
 ## Import
 
-Objective-C:
+For the SwiftPM wrapper, use `@import SUDOPWrappedClientKit;` in Objective-C or `import SUDOPWrappedClientKit` in Swift.
+
+In Objective-C, import the OpenPaaS header.
 
 ```objc
 #import <SUDGI/SUDOP.h>
 ```
 
-For Swift, add the same import to your app's Objective-C bridging header:
+In Swift, import the SDK module.
 
-```objc
-#import <SUDGI/SUDOP.h>
+```swift
+import SUDGI
 ```
 
 ## Troubleshooting
