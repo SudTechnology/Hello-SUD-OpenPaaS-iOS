@@ -22,16 +22,16 @@ PODS:
   - SDWebImage (5.12.2):
     - SDWebImage/Core (= 5.12.2)
   - SDWebImage/Core (5.12.2)
-  - SUDCoreKit (3.0.0)
-  - SUDGI (3.0.0):
-    - SUDCoreKit (~> 3.0.0)
-    - SUDReport (~> 3.0.0)
-  - SUDM/admob (3.0.0):
+  - SUDCoreKit (3.1.0)
+  - SUDGI (3.1.0):
+    - SUDCoreKit (~> 3.1.0)
+    - SUDReport (~> 3.1.0)
+  - SUDM/admob (3.1.0):
     - Google-Mobile-Ads-SDK (~> 13.7.0)
     - SUDM/base
-  - SUDM/base (3.0.0):
-    - SUDCoreKit (~> 3.0.0)
-    - SUDReport (= 3.0.0)
+  - SUDM/base (3.1.0):
+    - SUDCoreKit (~> 3.1.0)
+    - SUDReport (= 3.1.0)
   - SUDOPWrappedClientKit (1.0.0):
     - SUDOPWrappedClientKit/SUDOPWrappedClientKit (= 1.0.0)
   - SUDOPWrappedClientKit/SUDOPWrappedClientKit (1.0.0):
@@ -39,8 +39,8 @@ PODS:
     - MJExtension (~> 3.4.1)
     - SDWebImage
     - SUDGI
-  - SUDReport (3.0.0):
-    - SUDCoreKit (~> 3.0.0)
+  - SUDReport (3.1.0):
+    - SUDCoreKit (~> 3.1.0)
   - SVProgressHUD (2.2.5)
 
 DEPENDENCIES:
@@ -48,23 +48,24 @@ DEPENDENCIES:
   - Masonry
   - MJExtension
   - SDWebImage (= 5.12.2)
-  - SUDGI (~> 3.0.0)
-  - SUDM/admob (~> 3.0.0)
+  - SUDGI (~> 3.1.0)
+  - SUDM/admob (~> 3.1.0)
   - SUDOPWrappedClientKit (from `../../SUDOPWrappedClientKit/`)
   - SVProgressHUD (~> 2.2.5)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  https://github.com/SUD-GLOBAL/Specs.git:
+    - SUDCoreKit
+    - SUDGI
+    - SUDM
+    - SUDReport
+  trunk:
     - AFNetworking
     - Google-Mobile-Ads-SDK
     - GoogleUserMessagingPlatform
     - Masonry
     - MJExtension
     - SDWebImage
-    - SUDCoreKit
-    - SUDGI
-    - SUDM
-    - SUDReport
     - SVProgressHUD
 
 EXTERNAL SOURCES:
@@ -78,13 +79,13 @@ SPEC CHECKSUMS:
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJExtension: 21c5f6f8c4d5d8844b7ae8fbae08fed0b501f961
   SDWebImage: 240e5c12b592fb1268c1d03b8c90d90e8c2ffe82
-  SUDCoreKit: 99915b617241e33592e4754acdbd2f51d2677c0d
-  SUDGI: 95823828aa34d47629de1b8bf46f3f9f9607cdbc
-  SUDM: 8bca6cc7efeb74abc62dfa06f55d9e94b4fe78f8
+  SUDCoreKit: ec77c11946db805080bbe9c536d9bf73794f0d76
+  SUDGI: 7313996505fed1d7e294d63179c62f413339133b
+  SUDM: e54241b0e4225226d7ee7639f50f641b476f9b64
   SUDOPWrappedClientKit: a9da719789675d227016779c055d0e8748fa1ced
-  SUDReport: a26ecdc7976db6a3a336186df4e46aa57f8ece0f
+  SUDReport: 5315f74f5bee6a3490b7593a688a509123d209a4
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
 
-PODFILE CHECKSUM: b2ce7c78864a06fd0fdd015404093c7e79758c30
+PODFILE CHECKSUM: 516e6bbe94e7739e2ecc74d9057a97c7e76d7ed9
 
 COCOAPODS: 1.17.0

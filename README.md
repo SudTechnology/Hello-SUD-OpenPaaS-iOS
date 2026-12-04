@@ -17,11 +17,11 @@
 
 | Package URL | Dependency rule | Product |
 | --- | --- | --- |
-| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.0.0` | `SUDOPWrappedClientKit` |
-| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.0.0` | `SUDGI` |
-| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.0.0` | `SUDM-admob` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.1.0` | `SUDOPWrappedClientKit` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.1.0` | `SUDGI` |
+| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.1.0` | `SUDM-admob` |
 
-Add `SUDOPWrappedClientKit` to use the wrapper. It brings in `SUDGI 3.0.0`, `SUDCoreKit`, and `SUDReport` automatically. For direct SDK integration, add the `SUDGI` product. For a local checkout, choose **Add Local…** and select the `sud-gi-ios` root directory.
+Add `SUDOPWrappedClientKit` to use the wrapper. It brings in `SUDGI 3.1.0`, `SUDCoreKit`, and `SUDReport` automatically. For direct SDK integration, add the `SUDGI` product. For a local checkout, choose **Add Local…** and select the `sud-gi-ios` root directory.
 
 For AdMob advertising, add `SUDM-admob` to the same target. Add `-ObjC` under **Other Linker Flags** and keep `$(inherited)`. Set `GADApplicationIdentifier` and the applicable `SKAdNetworkItems` in your app's `Info.plist`. [AdMob setup guide](https://developers.google.com/admob/ios/quick-start#update_your_infoplist)
 
@@ -29,19 +29,20 @@ Use a single installation of the wrapper and its SDK dependencies in each app ta
 
 ### CocoaPods
 
-The SDKs are published in the public CocoaPods Specs repository. Add the following to your `Podfile`, replacing `YourAppTarget` with your app target name:
+SUD SDK podspecs are published in the SUD public Specs repository. Keep the CocoaPods CDN source for third-party dependencies. Add the following to your `Podfile`, replacing `YourAppTarget` with your app target name:
 
 ```ruby
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/SUD-GLOBAL/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
 platform :ios, '15.0'
 use_frameworks!
 
 target 'YourAppTarget' do
-  pod 'SUDGI', '~> 3.0.0'
+  pod 'SUDGI', '~> 3.1.0'
 
   # Include this subspec when using AdMob advertising.
-  pod 'SUDM/admob', '~> 3.0.0'
+  pod 'SUDM/admob', '~> 3.1.0'
 end
 ```
 
@@ -67,7 +68,7 @@ open QuickStart.xcworkspace
 
 Select the `QuickStart` scheme and an iOS 15.0+ simulator or device. For a device build, configure your development team and signing in Xcode.
 
-The sample uses published `SUDGI` and `SUDM/admob` 3.0.x releases. `SUDOPWrappedClientKit` remains a local dependency at `../../SUDOPWrappedClientKit/` and is included in this repository.
+The sample uses published `SUDGI` and `SUDM/admob` 3.1.x releases. `SUDOPWrappedClientKit` remains a local dependency at `../../SUDOPWrappedClientKit/` and is included in this repository.
 
 To use local SDKs for development, place the SDK artifacts in `project/SUDSDK/`, uncomment the four local dependency lines in the sample Podfile and comment out the two remote SDK lines. Do not enable local and remote declarations for the same SDK at the same time. Run `pod install` after switching.
 
@@ -89,8 +90,8 @@ import SUDGI
 
 ## Troubleshooting
 
-If CocoaPods cannot find `SUDGI (~> 3.0.0)` or another newly published SDK version, check the public Specs source in your Podfile and run `pod install --repo-update`.
+If CocoaPods cannot find `SUDGI (~> 3.1.0)` or another newly published SDK version, check the public Specs source in your Podfile and run `pod install --repo-update`.
 
-If the CocoaPods CDN reports download or HTTP/2 errors, use the official GitHub Specs source shown above. A private Specs repository is not required. The first GitHub Specs checkout may take longer than a CDN update.
+SUD SDK 3.1.x specifications are distributed through `https://github.com/SUD-GLOBAL/Specs.git`. Include this source before the CocoaPods CDN source; searching only the default CocoaPods source will not find these releases. The SUD Specs repository is public and requires no repository credentials.
 
 For sample-specific instructions, see [QuickStart (中文)](project/Example/QuickStart/README.md) or [QuickStart (English)](project/Example/QuickStart/README_en.md).

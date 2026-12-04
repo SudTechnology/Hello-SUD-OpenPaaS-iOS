@@ -21,14 +21,15 @@ Select the `QuickStart` scheme and a simulator or device. Configure your develop
 
 ## SDK Dependencies
 
-The Podfile uses the official CocoaPods GitHub Specs source and published SDK versions:
+The Podfile uses the SUD public Specs source for published 3.1.x SDK versions and the CocoaPods CDN for third-party dependencies:
 
 ```ruby
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/SUD-GLOBAL/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
 # These declarations belong inside the QuickStart target.
-pod 'SUDGI', '~> 3.0.0'
-pod 'SUDM/admob', '~> 3.0.0'
+pod 'SUDGI', '~> 3.1.0'
+pod 'SUDM/admob', '~> 3.1.0'
 ```
 
 `SUDGI` brings in `SUDCoreKit` and `SUDReport`. `SUDM/admob` also brings in the Google Mobile Ads SDK. No separate declarations for the core or reporting components are needed.

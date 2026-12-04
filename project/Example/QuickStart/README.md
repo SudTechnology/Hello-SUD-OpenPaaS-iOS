@@ -21,14 +21,15 @@ open QuickStart.xcworkspace
 
 ## SDK 依赖
 
-当前 Podfile 使用 CocoaPods 官方 GitHub Specs 源，接入已发布的远程版本：
+当前 Podfile 从 SUD 公开 Specs 源接入已发布的 3.1.x 版本，第三方依赖由 CocoaPods CDN 提供：
 
 ```ruby
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/SUD-GLOBAL/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
 # 以下声明位于 QuickStart target 内。
-pod 'SUDGI', '~> 3.0.0'
-pod 'SUDM/admob', '~> 3.0.0'
+pod 'SUDGI', '~> 3.1.0'
+pod 'SUDM/admob', '~> 3.1.0'
 ```
 
 `SUDGI` 自动引入 `SUDCoreKit` 和 `SUDReport`；`SUDM/admob` 还会引入 Google Mobile Ads SDK，无需重复声明基础组件。

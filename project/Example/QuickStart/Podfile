@@ -1,4 +1,5 @@
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/SUD-GLOBAL/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
 platform :ios, '15.0'
 use_frameworks!
@@ -16,8 +17,8 @@ target 'QuickStart' do
 #  pod 'SUDGI', :path => '../../'
 #  pod 'SUDM/admob', :path => '../../'
   #远程依赖
-  pod 'SUDGI', '~> 3.0.0'
-  pod 'SUDM/admob', '~> 3.0.0'
+  pod 'SUDGI', '~> 3.1.0'
+  pod 'SUDM/admob', '~> 3.1.0'
   pod 'SUDOPWrappedClientKit', :path => '../../SUDOPWrappedClientKit/'
 end
 
